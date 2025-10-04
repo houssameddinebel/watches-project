@@ -1,0 +1,114 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
+All colors MUST be HSL.
+*/
+
+@layer base {
+  :root {
+    --background: 0 0% 7%;
+    --foreground: 40 10% 95%;
+
+    --card: 0 0% 10%;
+    --card-foreground: 40 10% 95%;
+
+    --popover: 0 0% 8%;
+    --popover-foreground: 40 10% 95%;
+
+    --primary: 43 74% 60%;
+    --primary-foreground: 0 0% 10%;
+
+    --secondary: 0 0% 15%;
+    --secondary-foreground: 40 10% 95%;
+
+    --muted: 0 0% 20%;
+    --muted-foreground: 40 5% 65%;
+
+    --accent: 43 74% 60%;
+    --accent-foreground: 0 0% 10%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 40 10% 95%;
+
+    --border: 0 0% 20%;
+    --input: 0 0% 20%;
+    --ring: 43 74% 60%;
+
+    --radius: 0.5rem;
+
+    /* Premium gradients */
+    --gradient-gold: linear-gradient(135deg, hsl(43, 74%, 60%) 0%, hsl(45, 80%, 75%) 100%);
+    --gradient-dark: linear-gradient(180deg, hsl(0, 0%, 7%) 0%, hsl(0, 0%, 10%) 100%);
+    --gradient-shine: linear-gradient(90deg, transparent 0%, hsl(43, 74%, 60%, 0.1) 50%, transparent 100%);
+
+    /* Premium shadows */
+    --shadow-gold: 0 10px 40px -10px hsl(43, 74%, 60%, 0.3);
+    --shadow-elegant: 0 20px 60px -20px hsl(0, 0%, 0%, 0.6);
+
+    /* Transitions */
+    --transition-smooth: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-display;
+  }
+}
+
+@layer utilities {
+  .animate-fade-in {
+    animation: fadeIn 0.6s ease-out forwards;
+  }
+
+  .animate-slide-up {
+    animation: slideUp 0.8s ease-out forwards;
+  }
+
+  .hover-lift {
+    @apply transition-transform duration-500 ease-out hover:scale-105 hover:shadow-2xl;
+  }
+
+  .gradient-gold {
+    background: var(--gradient-gold);
+  }
+
+  .text-gradient {
+    background: var(--gradient-gold);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
